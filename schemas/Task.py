@@ -3,7 +3,7 @@ from typing import Optional, Literal
 from pydantic import BaseModel, Field, field_validator
 
 class Task(BaseModel):
-    id: int
+    id: Optional[int] = None
     title: str = Field(min_length=5, max_length=100)
     description: Optional[str] = "no description"
     priority: Literal["low", "medium", "high"]
